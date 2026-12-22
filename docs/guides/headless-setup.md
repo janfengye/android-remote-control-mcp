@@ -141,6 +141,7 @@ adb shell am broadcast \
   --es binding_address "0.0.0.0" \
   --ei port 8080 \
   --ez auto_start_on_boot true \
+  --ei auto_stop_after_inactivity_minutes 30 \
   --ez tool_call_indicator_enabled true \
   --ei tool_call_indicator_wait_seconds 15 \
   --ez hide_from_recents false \
@@ -155,6 +156,7 @@ adb shell am broadcast \
   --es cloudflare_tunnel_mode "TOKEN" \
   --es cloudflare_tunnel_token "your-cloudflare-tunnel-token" \
   --es cloudflare_tunnel_extra_args "--edge region1.v2.argotunnel.com:7844" \
+  --es cloudflare_tunnel_run_args "--post-quantum" \
   --es ngrok_authtoken "your-ngrok-token" \
   --es ngrok_domain "your-domain.ngrok-free.app" \
   --ei tunnel_local_port 61200 \
@@ -178,6 +180,7 @@ Authentication is controlled by `--ez bearer_token_enabled <bool>` and `--ez oau
 | `binding_address` | string | `127.0.0.1`, `0.0.0.0` or an IP address of the phone |
 | `port` | int | The server port, from 1 to 65535 |
 | `auto_start_on_boot` | boolean | Starts the server when the phone boots |
+| `auto_stop_after_inactivity_minutes` | int | The minutes without a tool call or a running shell command after which the server [stops by itself](configuration.md#auto-stop-after-inactivity), any whole number and not only the choices of the slider, where 0 turns it off |
 | `tool_call_indicator_enabled` | boolean | Shows the tool-call banner |
 | `tool_call_indicator_wait_seconds` | int | How long the waiting banner stays up after the last tool call, from 0 to 60 seconds, any whole number and not only the steps of the slider |
 | `hide_from_recents` | boolean | Leaves the app out of the recent apps screen |
@@ -192,7 +195,8 @@ Authentication is controlled by `--ez bearer_token_enabled <bool>` and `--ez oau
 | `arc_tunnel_enroll` | boolean | `true` enrolls the free tunnel, or resumes a failed certificate issuance, with the settings of the same broadcast, while the app is visible and the server is stopped |
 | `cloudflare_tunnel_mode` | string | `FREE` for a Quick Tunnel with a random address, or `TOKEN` for a named tunnel with a fixed hostname |
 | `cloudflare_tunnel_token` | string | The token of the named tunnel, used in `TOKEN` mode |
-| `cloudflare_tunnel_extra_args` | string | Extra arguments for cloudflared, such as `--edge region1.v2.argotunnel.com:7844` |
+| `cloudflare_tunnel_extra_args` | string | Extra arguments for cloudflared, placed before `run` in `TOKEN` mode, such as `--edge region1.v2.argotunnel.com:7844` |
+| `cloudflare_tunnel_run_args` | string | Extra arguments placed after `run --token` in `TOKEN` mode, such as `--post-quantum` |
 | `ngrok_authtoken` | string | The ngrok authentication token |
 | `ngrok_domain` | string | An ngrok custom domain, optional |
 | `tunnel_local_port` | int | The port Cloudflare and ngrok forward to on the phone, from 1 to 65535 |

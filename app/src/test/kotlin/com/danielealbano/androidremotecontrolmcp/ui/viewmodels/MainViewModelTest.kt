@@ -709,6 +709,42 @@ class MainViewModelTest {
         }
 
     @Test
+    fun `updateCloudflareTunnelRunArgs calls repository and updates input state`() =
+        runTest {
+            advanceUntilIdle()
+
+            viewModel.updateCloudflareTunnelRunArgs("--post-quantum")
+            advanceUntilIdle()
+
+            assertEquals("--post-quantum", viewModel.cloudflareRunArgsInput.value)
+            coVerify { settingsRepository.updateCloudflareTunnelRunArgs("--post-quantum") }
+        }
+
+    @Test
+    fun `serverConfig collection sets cloudflare extra and run args inputs`() =
+        runTest {
+            configFlow.value =
+                configFlow.value.copy(
+                    cloudflareTunnelExtraArgs = "--no-prechecks",
+                    cloudflareTunnelRunArgs = "--post-quantum",
+                )
+            viewModel =
+                MainViewModel(
+                    settingsRepository,
+                    tunnelManager,
+                    storageLocationProvider,
+                    batteryOptimizationManager,
+                    testDispatcher,
+                    approvalCoordinator,
+                    listenerRules,
+                )
+            advanceUntilIdle()
+
+            assertEquals("--no-prechecks", viewModel.cloudflareExtraArgsInput.value)
+            assertEquals("--post-quantum", viewModel.cloudflareRunArgsInput.value)
+        }
+
+    @Test
     fun `serverConfig collection sets cloudflare token input`() =
         runTest {
             configFlow.value = configFlow.value.copy(cloudflareTunnelToken = "seeded-token")
@@ -1213,6 +1249,15 @@ class MainViewModelTest {
 
             assertEquals("", viewModel.downloadTimeoutInput.value)
             assertEquals(UiText(R.string.storage_download_timeout_required), viewModel.downloadTimeoutError.value)
+        }
+
+    @Test
+    fun `the auto-stop time chosen on the slider is saved`() =
+        runTest {
+            viewModel.updateAutoStopAfterInactivityMinutes(45)
+            advanceUntilIdle()
+
+            coVerify(exactly = 1) { settingsRepository.updateAutoStopAfterInactivityMinutes(45) }
         }
 
     @Test
