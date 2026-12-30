@@ -239,7 +239,6 @@
     <string name="config_tool_call_indicator_wait_value">%1$d s</string>
     <string name="config_tool_call_indicator_wait_description">Durée pendant laquelle la bannière reste visible après le dernier appel d\'outil. Définissez 0 pour la masquer immédiatement. S\'applique au prochain démarrage du serveur.</string>
     <string name="tool_call_indicator_waiting">En attente de la prochaine action</string>
-    <string name="validation_tool_call_indicator_wait_range">Saisissez un nombre compris entre %1$d et %2$d.</string>
     <string name="tool_call_action_read_screen">Lecture de l\'écran</string>
     <string name="tool_call_action_screenshot">Capture d\'écran</string>
     <string name="tool_call_action_press_back">Retour en arrière</string>
@@ -336,6 +335,10 @@
     <string name="tool_call_action_respond_to_calendar_event">Réponse à une invitation d\'agenda</string>
     <string name="tool_call_action_open_named_app">Ouverture de %1$s</string>
     <string name="tool_call_action_generic">Utilisation d\'un outil</string>
+    <string name="log_screen_awake_timeout_changed">Maintien de l\'écran allumé modifié : %1$s → %2$s s</string>
+    <string name="config_screen_awake_timeout_label">Maintien de l\'écran allumé</string>
+    <string name="config_screen_awake_timeout_description">Désactivé par défaut. Si cette option est activée, elle maintient un écran déjà allumé et déverrouillé pendant les appels MCP et durant la période choisie après le dernier appel. Ne réveille ni ne déverrouille l\'appareil. Prend effet au redémarrage du serveur.</string>
+    <string name="config_screen_awake_timeout_value_seconds">%1$d s</string>
     <string name="config_https_enabled_label">Activer HTTPS</string>
     <string name="config_certificate_title">Certificat HTTPS</string>
     <string name="config_cert_auto_generated">Autosigné généré automatiquement</string>

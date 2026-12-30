@@ -239,7 +239,6 @@
     <string name="config_tool_call_indicator_wait_value">%1$d s</string>
     <string name="config_tool_call_indicator_wait_description">Per quanto tempo il banner resta visibile dopo l\'ultima chiamata allo strumento. Imposta 0 per nasconderlo subito. Ha effetto al prossimo avvio del server.</string>
     <string name="tool_call_indicator_waiting">In attesa della prossima azione</string>
-    <string name="validation_tool_call_indicator_wait_range">Inserisci un numero da %1$d a %2$d.</string>
     <string name="tool_call_action_read_screen">Lettura dello schermo</string>
     <string name="tool_call_action_screenshot">Acquisizione di uno screenshot</string>
     <string name="tool_call_action_press_back">Ritorno indietro</string>
@@ -336,6 +335,10 @@
     <string name="tool_call_action_respond_to_calendar_event">Risposta a un invito del calendario</string>
     <string name="tool_call_action_open_named_app">Apertura di %1$s</string>
     <string name="tool_call_action_generic">Uso di uno strumento</string>
+    <string name="log_screen_awake_timeout_changed">Tempo di schermo attivo modificato: %1$s → %2$s s</string>
+    <string name="config_screen_awake_timeout_label">Tempo di schermo attivo</string>
+    <string name="config_screen_awake_timeout_description">Disattivato per impostazione predefinita. Quando è attivo, mantiene acceso lo schermo durante le chiamate MCP e per la durata selezionata dopo l\'ultima. Non riattiva né sblocca il dispositivo. Si applica al riavvio del server.</string>
+    <string name="config_screen_awake_timeout_value_seconds">%1$d s</string>
     <string name="config_https_enabled_label">Attiva HTTPS</string>
     <string name="config_certificate_title">Certificato HTTPS</string>
     <string name="config_cert_auto_generated">Autofirmato automatico</string>

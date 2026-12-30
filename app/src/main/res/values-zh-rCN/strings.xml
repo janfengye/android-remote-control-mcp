@@ -235,7 +235,6 @@
     <string name="config_tool_call_indicator_wait_value">%1$d 秒</string>
     <string name="config_tool_call_indicator_wait_description">最后一次工具调用结束后，横幅继续显示的时间。设为 0 时立即隐藏，下次启动服务器时生效。</string>
     <string name="tool_call_indicator_waiting">等待下一步操作</string>
-    <string name="validation_tool_call_indicator_wait_range">请输入 %1$d 到 %2$d 之间的数字。</string>
     <string name="tool_call_action_read_screen">正在读取屏幕</string>
     <string name="tool_call_action_screenshot">正在截图</string>
     <string name="tool_call_action_press_back">正在返回上一页</string>
@@ -332,6 +331,10 @@
     <string name="tool_call_action_respond_to_calendar_event">正在回复日历活动邀请</string>
     <string name="tool_call_action_open_named_app">正在打开%1$s</string>
     <string name="tool_call_action_generic">正在使用工具</string>
+    <string name="log_screen_awake_timeout_changed">屏幕常亮时间已更改：%1$s → %2$s 秒</string>
+    <string name="config_screen_awake_timeout_label">屏幕常亮时间</string>
+    <string name="config_screen_awake_timeout_description">默认关闭。启用后，在 MCP 调用期间及最后一次调用后的所选时长内，保持已点亮且已解锁的屏幕常亮。不会唤醒或解锁设备。重启服务器后生效。</string>
+    <string name="config_screen_awake_timeout_value_seconds">%1$d 秒</string>
     <string name="config_https_enabled_label">启用 HTTPS</string>
     <string name="config_certificate_title">HTTPS 证书</string>
     <string name="config_cert_auto_generated">自动生成的自签名证书</string>

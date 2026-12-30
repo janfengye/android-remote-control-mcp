@@ -237,7 +237,6 @@
     <string name="config_tool_call_indicator_wait_value">%1$d সে.</string>
     <string name="config_tool_call_indicator_wait_description">শেষ টুল কলের পর ব্যানার কতক্ষণ দৃশ্যমান থাকবে। অবিলম্বে লুকাতে 0 সেট করুন। পরের বার সার্ভার চালু হলে কার্যকর হবে।</string>
     <string name="tool_call_indicator_waiting">পরবর্তী কাজের অপেক্ষায়</string>
-    <string name="validation_tool_call_indicator_wait_range">%1$d থেকে %2$d এর মধ্যে একটি সংখ্যা লিখুন।</string>
     <string name="tool_call_action_read_screen">স্ক্রিন পড়া হচ্ছে</string>
     <string name="tool_call_action_screenshot">স্ক্রিনশট নেওয়া হচ্ছে</string>
     <string name="tool_call_action_press_back">পিছনে যাওয়া হচ্ছে</string>
@@ -334,6 +333,10 @@
     <string name="tool_call_action_respond_to_calendar_event">ক্যালেন্ডার আমন্ত্রণের উত্তর দেওয়া হচ্ছে</string>
     <string name="tool_call_action_open_named_app">%1$s খোলা হচ্ছে</string>
     <string name="tool_call_action_generic">একটি টুল ব্যবহার করা হচ্ছে</string>
+    <string name="log_screen_awake_timeout_changed">স্ক্রিন চালু রাখার সময় বদলেছে: %1$s → %2$s সে.</string>
+    <string name="config_screen_awake_timeout_label">স্ক্রিন চালু রাখার সময়</string>
+    <string name="config_screen_awake_timeout_description">ডিফল্টভাবে বন্ধ। চালু করলে, আগে থেকেই চালু ও আনলক থাকা স্ক্রিন MCP কল চলাকালীন এবং শেষ কলের পর নির্বাচিত সময় পর্যন্ত চালু থাকে। ডিভাইসকে জাগায় বা আনলক করে না। সার্ভার পুনরায় চালু করলে কার্যকর হয়।</string>
+    <string name="config_screen_awake_timeout_value_seconds">%1$d সে.</string>
     <string name="config_https_enabled_label">HTTPS চালু করুন</string>
     <string name="config_certificate_title">HTTPS সার্টিফিকেট</string>
     <string name="config_cert_auto_generated">অটো-জেনারেটেড স্ব-স্বাক্ষরিত</string>

@@ -106,6 +106,50 @@ class SettingsRepositoryImplTest {
         unmockkStatic(Log::class)
     }
 
+    @Test
+    fun `screen awake defaults and persists independently of visual indicator`() =
+        testScope.runTest {
+            assertEquals(0, repository.getServerConfig().screenAwakeTimeoutSeconds)
+            repository.updateScreenAwakeTimeout(60)
+            repository.updateToolCallIndicatorEnabled(false)
+            assertEquals(60, repository.getServerConfig().screenAwakeTimeoutSeconds)
+            assertFalse(repository.getServerConfig().toolCallIndicatorEnabled)
+            assertEquals(60, dataStore.data.first()[intPreferencesKey("screen_awake_timeout_seconds")])
+            val invalidUpdate = runCatching { repository.updateScreenAwakeTimeout(59) }.exceptionOrNull()
+            assertTrue(invalidUpdate is IllegalArgumentException)
+            assertEquals(60, repository.getServerConfig().screenAwakeTimeoutSeconds)
+        }
+
+    @Test
+    fun `invalid persisted screen awake timeout falls back to default`() =
+        testScope.runTest {
+            dataStore.edit { it[intPreferencesKey("screen_awake_timeout_seconds")] = -1 }
+            assertEquals(0, repository.getServerConfig().screenAwakeTimeoutSeconds)
+            dataStore.edit { it[stringPreferencesKey("screen_awake_timeout_seconds")] = "bad" }
+            assertEquals(0, repository.getServerConfig().screenAwakeTimeoutSeconds)
+        }
+
+    @Test
+    fun `screen awake accepts off and endpoints and rejects out of range values`() =
+        testScope.runTest {
+            listOf(0, 60, ServerConfig.MAX_SCREEN_AWAKE_TIMEOUT_SECONDS).forEach { seconds ->
+                assertTrue(repository.validateScreenAwakeTimeout(seconds).isSuccess)
+                repository.updateScreenAwakeTimeout(seconds)
+                assertEquals(seconds, repository.getServerConfig().screenAwakeTimeoutSeconds)
+            }
+            listOf(-1, 1, 59, ServerConfig.MAX_SCREEN_AWAKE_TIMEOUT_SECONDS + 1, 172800, Int.MAX_VALUE).forEach {
+                val failure = repository.validateScreenAwakeTimeout(it).exceptionOrNull()
+                assertTrue(failure is IllegalArgumentException)
+                assertEquals(
+                    "Screen-awake timeout must be 0 (disabled) or between 60 and 1800 seconds",
+                    failure?.message,
+                )
+                assertTrue(runCatching { repository.updateScreenAwakeTimeout(it) }.isFailure)
+                dataStore.edit { prefs -> prefs[intPreferencesKey("screen_awake_timeout_seconds")] = it }
+                assertEquals(0, repository.getServerConfig().screenAwakeTimeoutSeconds)
+            }
+        }
+
     @Nested
     @DisplayName("getServerConfig")
     inner class GetServerConfig {
@@ -656,17 +700,15 @@ class SettingsRepositoryImplTest {
             }
 
         @Test
-        fun `invalid waits have a typed range problem and do not change storage`() =
+        fun `invalid waits are refused with an English error and do not change storage`() =
             testScope.runTest {
                 for (seconds in listOf(-1, 61)) {
                     val problem = repository.validateToolCallIndicatorWaitSeconds(seconds).exceptionOrNull()
-                    assertEquals(
-                        SettingProblem.Reason.TOOL_CALL_INDICATOR_WAIT_OUT_OF_RANGE,
-                        (problem as InvalidSettingException).problem.reason,
-                    )
-                    assertEquals(listOf(0, 60), problem.problem.args)
+                    assertTrue(problem is IllegalArgumentException)
+                    assertFalse(problem is InvalidSettingException)
+                    assertEquals("Tool-call indicator wait must be between 0 and 60 seconds", problem?.message)
                     val update = runCatching { repository.updateToolCallIndicatorWaitSeconds(seconds) }
-                    assertTrue(update.exceptionOrNull() is InvalidSettingException)
+                    assertTrue(update.exceptionOrNull() is IllegalArgumentException)
                 }
                 assertEquals(15, repository.getServerConfig().toolCallIndicatorWaitSeconds)
                 advanceTimeBy(SettingsChangeLogger.COALESCE_WINDOW_MS)

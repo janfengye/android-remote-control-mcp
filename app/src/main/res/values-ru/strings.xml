@@ -241,7 +241,6 @@
     <string name="config_tool_call_indicator_wait_value">%1$d с</string>
     <string name="config_tool_call_indicator_wait_description">Как долго баннер остаётся на экране после последнего вызова инструмента. Значение 0 скрывает его сразу. Применяется при следующем запуске сервера.</string>
     <string name="tool_call_indicator_waiting">Ожидание следующего действия</string>
-    <string name="validation_tool_call_indicator_wait_range">Введите число от %1$d до %2$d.</string>
     <string name="tool_call_action_read_screen">Чтение экрана</string>
     <string name="tool_call_action_screenshot">Создание скриншота</string>
     <string name="tool_call_action_press_back">Возврат назад</string>
@@ -338,6 +337,10 @@
     <string name="tool_call_action_respond_to_calendar_event">Ответ на приглашение в календаре</string>
     <string name="tool_call_action_open_named_app">Открытие приложения «%1$s»</string>
     <string name="tool_call_action_generic">Использование инструмента</string>
+    <string name="log_screen_awake_timeout_changed">Время работы экрана изменено: %1$s → %2$s с</string>
+    <string name="config_screen_awake_timeout_label">Время работы экрана</string>
+    <string name="config_screen_awake_timeout_description">По умолчанию отключено. Если функция включена, уже включённый и разблокированный экран не гаснет во время вызовов MCP и в течение выбранного времени после последнего вызова. Устройство не пробуждается и не разблокируется. Действует после перезапуска сервера.</string>
+    <string name="config_screen_awake_timeout_value_seconds">%1$d с</string>
     <string name="config_https_enabled_label">Включить HTTPS</string>
     <string name="config_certificate_title">Сертификат HTTPS</string>
     <string name="config_cert_auto_generated">Самоподписанный (автоматически)</string>

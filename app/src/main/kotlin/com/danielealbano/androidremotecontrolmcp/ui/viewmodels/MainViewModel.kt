@@ -239,6 +239,12 @@ class MainViewModel
             }
         }
 
+        fun updateScreenAwakeTimeout(seconds: Int) {
+            viewModelScope.launch(ioDispatcher) {
+                settingsRepository.updateScreenAwakeTimeout(seconds)
+            }
+        }
+
         @Suppress("ReturnCount")
         fun updatePort(portString: String) {
             _portInput.value = portString

@@ -235,7 +235,6 @@
     <string name="config_tool_call_indicator_wait_value">%1$d 秒</string>
     <string name="config_tool_call_indicator_wait_description">最後一次工具呼叫後，橫幅持續顯示的時間。設為 0 可立即隱藏。將在下次啟動伺服器時生效。</string>
     <string name="tool_call_indicator_waiting">等待下一個動作</string>
-    <string name="validation_tool_call_indicator_wait_range">請輸入 %1$d 到 %2$d 之間的數字。</string>
     <string name="tool_call_action_read_screen">正在讀取畫面</string>
     <string name="tool_call_action_screenshot">正在擷取螢幕畫面</string>
     <string name="tool_call_action_press_back">正在返回</string>
@@ -332,6 +331,10 @@
     <string name="tool_call_action_respond_to_calendar_event">正在回覆日曆邀請</string>
     <string name="tool_call_action_open_named_app">正在開啟「%1$s」</string>
     <string name="tool_call_action_generic">正在使用工具</string>
+    <string name="log_screen_awake_timeout_changed">螢幕常亮時間已變更：%1$s → %2$s 秒</string>
+    <string name="config_screen_awake_timeout_label">螢幕常亮時間</string>
+    <string name="config_screen_awake_timeout_description">預設停用。啟用後，在 MCP 呼叫期間及最後一次呼叫後的所選時間內，讓已亮起且已解鎖的螢幕保持亮起。不會喚醒或解鎖裝置。重新啟動伺服器後生效。</string>
+    <string name="config_screen_awake_timeout_value_seconds">%1$d 秒</string>
     <string name="config_https_enabled_label">啟用 HTTPS</string>
     <string name="config_certificate_title">HTTPS 憑證</string>
     <string name="config_cert_auto_generated">自動產生的自行簽署憑證</string>
